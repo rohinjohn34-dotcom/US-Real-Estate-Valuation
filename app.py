@@ -9,11 +9,11 @@ from pathlib import Path
 app = Flask(__name__)
 CORS(app)
 
-BASE_DIR = Path(__file__).resolve().parent.parent 
+BASE_DIR = Path(__file__).resolve().parent
 
-MODEL_DIR = BASE_DIR / "models"
-DATA_FILE = BASE_DIR / "data" / "residential_sales.csv"
-ZIP_FILE = BASE_DIR / "data" / "residential_sales.zip"
+MODEL_DIR = BASE_DIR
+DATA_FILE = BASE_DIR / "residential_sales.csv"
+ZIP_FILE = BASE_DIR / "residential_sales.zip"
 
 if not DATA_FILE.exists():
     with zipfile.ZipFile(ZIP_FILE, "r") as zip_ref:
