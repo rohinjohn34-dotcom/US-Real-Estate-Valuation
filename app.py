@@ -5,12 +5,19 @@ import joblib
 import zipfile
 from catboost import CatBoostRegressor
 from pathlib import Path
-from flask import send_from_directory
 
-app = Flask(__name__)
-CORS(app)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+
+app = Flask(
+    __name__,
+    static_folder=str(FRONTEND_DIST / "assets"),
+    static_url_path="/assets"
+)
+
+CORS(app)
 
 MODEL_DIR = BASE_DIR / "models"
 DATA_FILE = BASE_DIR / "data" / "residential_sales.csv"
@@ -28,9 +35,7 @@ features = joblib.load(str(MODEL_DIR / "model_features.pkl"))
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "US Real Estate Valuation API is running"
-    })
+    return send_from_directory(FRONTEND_DIST, "index.html")
 
 
 @app.route("/health")
