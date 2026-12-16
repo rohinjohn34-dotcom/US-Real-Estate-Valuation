@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 MODEL_DIR = BASE_DIR / "models"
 DATA_FILE = BASE_DIR / "data" / "residential_sales.csv"
-
+ZIP_FILE = BASE_DIR / "data" / "residential_sales.zip"
 
 if not DATA_FILE.exists():
     with zipfile.ZipFile(ZIP_FILE, "r") as zip_ref:
