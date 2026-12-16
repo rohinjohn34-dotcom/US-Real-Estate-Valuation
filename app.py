@@ -13,6 +13,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 MODEL_DIR = BASE_DIR / "models"
 DATA_FILE = BASE_DIR / "data" / "residential_sales.csv"
+ZIP_FILE = BASE_DIR / "data" / "residential_sales.zip"
+
+if not DATA_FILE.exists():
+    with zipfile.ZipFile(ZIP_FILE, "r") as zip_ref:
+        zip_ref.extract("residential_sales.csv", DATA_FILE.parent)
 
 model = CatBoostRegressor()
 model.load_model(str(MODEL_DIR / "real_estate_model.cbm"))
