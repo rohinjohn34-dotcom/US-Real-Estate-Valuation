@@ -3,9 +3,7 @@ import {
   House,
   ChartNoAxesCombined,
   BrainCircuit,
-  MapPinned,
-  Database,
-  Settings
+ 
 } from "lucide-react";
 
 interface SidebarProps {
