@@ -178,5 +178,14 @@ def get_cities():
     ])
 
     return jsonify({"cities": cities})
+
+@app.route("/<path:path>")
+def serve_frontend(path):
+    file_path = FRONTEND_DIST / path
+
+    if file_path.exists():
+        return send_from_directory(FRONTEND_DIST, path)
+
+    return send_from_directory(FRONTEND_DIST, "index.html")
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
