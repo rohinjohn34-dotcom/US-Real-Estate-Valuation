@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { Calculator } from "lucide-react";
 
-
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Prediction() {
   const [area, setArea] = useState("");
@@ -33,7 +33,7 @@ export default function Prediction() {
 
       try {
         const response = await fetch(
-          `/cities?state=${state}`
+          `${API_URL}/cities?state=${state}`
         );
 
         const data = await response.json();
@@ -85,7 +85,7 @@ export default function Prediction() {
     setPrediction(null);
 
     try {
-      const response = await fetch("/predict", {
+      const response = await fetch(`${API_URL}/predict`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
