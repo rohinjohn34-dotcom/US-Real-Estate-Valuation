@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import type { FormEvent } from "react";
 import { Calculator } from "lucide-react";
 
+
+
 export default function Prediction() {
   const [area, setArea] = useState("");
   const [lotArea, setLotArea] = useState("");
@@ -31,7 +33,7 @@ export default function Prediction() {
 
       try {
         const response = await fetch(
-          `http://127.0.0.1:5000/cities?state=${state}`
+          `/cities?state=${state}`
         );
 
         const data = await response.json();
@@ -83,7 +85,7 @@ export default function Prediction() {
     setPrediction(null);
 
     try {
-      const response = await fetch("http://127.0.0.1:5000/predict", {
+      const response = await fetch("/predict", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
